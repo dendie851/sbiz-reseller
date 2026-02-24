@@ -1,0 +1,82 @@
+<?php 
+	include '../login/auth.php';
+	include '../lib/connection.php';
+	include '../lib/message.class.php';
+	include '../lib/general.class.php';
+
+	$id = general::secureInput($_REQUEST['id']); 
+	$resellerId = $_SESSION['loginMemberId'];
+
+	$query = "select id, no_order, client_id, period_order_id, name, address_shipping, tipe_order, fin_source_fund_id,
+		description_payment, description_shipping, discount_amount, amount_sale, shipping_cost, 
+		date_order, date_packing, date_payment, date_shipping, status_order, phone, discount_persen, status_payment, expedition_id, is_cod,
+		date_format(date_order,'%d/%m/%Y') as date_order_frm, no_resi, status_close,
+		date_format(date_payment,'%d/%m/%Y') as date_payment_frm,
+		date_format(date_packing,'%d/%m/%Y') as date_packing_frm,
+		date_format(date_shipping,'%d/%m/%Y') as date_shipping_frm,
+		status_marketplace, marketplace,
+		status_marketplace, marketplace, country, province, city, districts, districts_sub, postal_code		
+	from sales_order
+	where id = '$id'
+	 and reseller_id = '$resellerId'
+	 and is_reseller = '1'";
+
+	$tmp = mysql_query($query) or die (mysql_error());
+	$dataHeader = mysql_fetch_array($tmp);
+
+	if(count($dataHeader) <= 1) {
+	  header('Location:index.php');	
+	} 
+	
+	$_REQUEST['tipeOrder'] = isset($_REQUEST['tipeOrder']) ? $_REQUEST['tipeOrder'] : $dataHeader['tipe_order']; 
+	$_REQUEST['clientId'] = isset($_REQUEST['clientId']) ? $_REQUEST['clientId'] : $dataHeader['client_id'];
+	$clientId = $_REQUEST['clientId'];
+	$tipeOrder = $_REQUEST['tipeOrder'];
+
+
+	$query = "select id, stuff_id, price_basic, price, amount, 
+		discount_persen, discount_money, name, nickname, price_reseller_to_customer	
+	from sales_order_detail
+	where sales_order_id = '$id'
+	order by id asc";
+
+	$dataDetail = mysql_query($query) or die (mysql_error());
+	
+	$query = "select id, name
+	from period_order		
+	where is_delete = '0' 
+	 and is_status = '0'
+	order by name";
+
+	$dataPeriodeOrder = mysql_query($query) or die (mysql_error());
+
+	$query = "select id, name, phone
+	from client		
+	where is_delete = '0' 
+	order by name, phone";
+
+	$cmbClient = mysql_query($query) or die (mysql_error());
+
+	$query = "select id, name
+	from expedition		
+	where is_delete = '0' 
+	order by name";
+
+	$cmbExpedition = mysql_query($query) or die (mysql_error());
+	
+	$query = "select id, name, phone,address
+	from client		
+	where id = '$clientId'";
+
+	$tmp = mysql_query($query) or die (mysql_error());
+	$dataClient = mysql_fetch_array($tmp);
+
+	$query = "select id, name
+	from fin_source_fund		
+	where is_delete = '0'
+	order by name";
+
+	$dataFoundSource = mysql_query($query) or die (mysql_error());
+		
+	include '../lib/connection-close.php';
+?>
