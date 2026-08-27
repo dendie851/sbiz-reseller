@@ -16,12 +16,12 @@
 	    group by date_order	    
 		order by date_order desc  
 	    limit 0,15";
-	$tmp = mysql_query($query) or die(mysql_error());
+	$tmp = mysqli_query($con, $query) or die(mysqli_error($con));
 
 	$grafikLabelTemp = array();
 	$grafikValTemp = array();
 
-	while($val = mysql_fetch_array($tmp)) {
+	while($val = mysqli_fetch_array($tmp)) {
 	   $grafikLabelTemp[] = "'".$val['date_order_frm']."'";
 	   $grafikValTemp[] = "'".$val['total']."'";
 	}
@@ -44,12 +44,12 @@
 	    group by date_order	    
 		order by date_order desc  
 	    limit 0,15";
-	$tmp = mysql_query($query) or die(mysql_error());
+	$tmp = mysqli_query($con, $query) or die(mysqli_error($con));
 
 	$grafikLabelTemp = array();
 	$grafikValTemp = array();
 
-	while($val = mysql_fetch_array($tmp)) {
+	while($val = mysqli_fetch_array($tmp)) {
 	   $grafikLabelTemp[] = "'".$val['date_order_frm']."'";
 	   $grafikValTemp[] = "'".$val['total']."'";
 	}
@@ -70,7 +70,7 @@
 		  $whereSalesId
 		order by date_transfer desc,reseller_name asc
 		limit 0,10";
-	$dataPaymentCommision = mysql_query($query) or die(mysql_error());	
+	$dataPaymentCommision = mysqli_query($con, $query) or die(mysqli_error($con));	
 
 	$query = "select rf.id, rf.reseller_id, rf.reseller_bank_id, rf.from_bank, rf.total_withdraw, rf.date_transfer, rf.no_payment,
 		  date_format(rf.date_transfer,'%d %M %Y') as date_transfer_frm, no_payment,
@@ -81,7 +81,7 @@
 		  $whereSalesId
 		order by date_transfer desc,reseller_name asc
 		limit 0,10";
-	$dataPaymentCod= mysql_query($query) or die(mysql_error());	
+	$dataPaymentCod= mysqli_query($con, $query) or die(mysqli_error($con));	
 
 
 	$query = "select sum(sod.amount * sod.reseller_point) as total
@@ -91,8 +91,8 @@
 		where so.is_delete = '0'
 		  and so.reseller_id = '$resellerId'
 		  and so.is_reseller = '1'";
-	$tmp = mysql_query($query) or die(mysql_error());
-	$dataPoint = mysql_fetch_array($tmp);
+	$tmp = mysqli_query($con, $query) or die(mysqli_error($con));
+	$dataPoint = mysqli_fetch_array($tmp);
 
 	$query = "select r.id, r.name, r.phone_number, r.country_code, r.city, r.date_input, r.last_login, username, email,
 			    date_format(r.date_input,'%d %M %Y') as date_input_format,
@@ -100,8 +100,8 @@
 			  from reseller as r
 		  	  where r.is_delete = '0' 	 
 		  	   and id = '$resellerId'";
-	$tmp = mysql_query($query) or die (mysql_error());
-	$dataProfileReseeler = mysql_fetch_array($tmp);
+	$tmp = mysqli_query($con, $query) or die (mysqli_error($con));
+	$dataProfileReseeler = mysqli_fetch_array($tmp);
 
 	include '../lib/connection-close.php';
 ?>

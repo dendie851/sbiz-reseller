@@ -19,8 +19,8 @@
 	from sales_order
 	where id = '$id'";
 
-	$tmp = mysql_query($query) or die (mysql_error());
-	$dataHeader = mysql_fetch_array($tmp);
+	$tmp = mysqli_query($con, $query) or die (mysqli_error($con));
+	$dataHeader = mysqli_fetch_array($tmp);
 
 	
 	$_REQUEST['tipeOrder'] = isset($_REQUEST['tipeOrder']) ? $_REQUEST['tipeOrder'] : $dataHeader['tipe_order']; 
@@ -36,7 +36,7 @@
 	where sales_order_id = '$id'
 	order by id asc";
 
-	$dataDetail = mysql_query($query) or die (mysql_error());
+	$dataDetail = mysqli_query($con, $query) or die (mysqli_error($con));
 	
 	$query = "select id, name
 	from period_order		
@@ -44,21 +44,21 @@
 	 and is_status = '0'
 	order by name";
 
-	$dataPeriodeOrder = mysql_query($query) or die (mysql_error());
+	$dataPeriodeOrder = mysqli_query($con, $query) or die (mysqli_error($con));
 
 	$query = "select id, name, phone
 	from client		
 	where is_delete = '0' 
 	order by name, phone";
 
-	$cmbClient = mysql_query($query) or die (mysql_error());
+	$cmbClient = mysqli_query($con, $query) or die (mysqli_error($con));
 
 	$query = "select id, name
 	from expedition		
 	where is_delete = '0' 
 	order by name";
 
-	$cmbExpedition = mysql_query($query) or die (mysql_error());
+	$cmbExpedition = mysqli_query($con, $query) or die (mysqli_error($con));
 
 
 	$query = "select id, name
@@ -66,22 +66,22 @@
 	where is_delete = '0' 
 	order by name";
 
-	$cmbWarehouseExternal = mysql_query($query) or die (mysql_error());
+	$cmbWarehouseExternal = mysqli_query($con, $query) or die (mysqli_error($con));
 	
 
 	$query = "select id, name, phone,address
 	from client		
 	where id = '$clientId'";
 
-	$tmp = mysql_query($query) or die (mysql_error());
-	$dataClient = mysql_fetch_array($tmp);
+	$tmp = mysqli_query($con, $query) or die (mysqli_error($con));
+	$dataClient = mysqli_fetch_array($tmp);
 
 	$query = "select id, name
 	from fin_source_fund		
 	where is_delete = '0'
 	order by name";
 
-	$dataFoundSource = mysql_query($query) or die (mysql_error());
+	$dataFoundSource = mysqli_query($con, $query) or die (mysqli_error($con));
 
 		
 	include '../lib/connection-close.php';

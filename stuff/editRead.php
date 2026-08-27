@@ -19,8 +19,8 @@
 		where s.is_delete = '0'
 		and rs.id = '$id'
 		and rs.reseller_id = '$resellerId'";
-	$tmp = mysql_query($query) or die (mysql_query());
-	$data = mysql_fetch_array($tmp);
+	$tmp = mysqli_query($con, $query) or die (mysqli_query());
+	$data = mysqli_fetch_array($tmp);
 
 	include '../lib/connection-close.php';
 ?>

@@ -22,7 +22,7 @@
 										<tr>
 											<td>																									 
 												<select class="form-select form-control-clicked" id="multipleSelect2" name="categoryId[]" multiple="" size="3"  multiple style="width:250px">
-													<?php while($val = mysql_fetch_array($dataCategory)): ?>
+													<?php while($val = mysqli_fetch_array($dataCategory)): ?>
 														<option <?php echo in_array($val['id'],$categoryId) ? ' selected ' : '' ?> value="<?php echo $val['id'] ?>" <?php echo $val['id'] == (isset($_REQUEST['categoryId']) ? $_REQUEST['categoryId'] : '') ? 'selected' : '' ?>><?php echo $val['name'] ?></option>
 													<?php endwhile; ?>
 												</select>				
@@ -77,7 +77,7 @@
 			</div>
 
 			<br />
-			<?php if(mysql_num_rows($data) < 1) : ?>
+			<?php if(mysqli_num_rows($data) < 1) : ?>
 			    <div class="alert custom-alert-2 alert-warning alert-dismissible fade show" role="alert"><i class="bi bi-x-circle"></i>
 					<?php echo message::getMsg('emptySuccess') ?>
 			    </div>  		
@@ -93,7 +93,7 @@
 						</thead>
 						<tbody>
 							<?php $i = isset($_REQUEST['SplitRecord']) ? $_REQUEST['SplitRecord'] + 1  : 1  ?>
-							<?php while($val = mysql_fetch_array($data)): ?>							
+							<?php while($val = mysqli_fetch_array($data)): ?>							
 								<tr>
 									<td data-label="No" align="center" style="font-size: 11px"><?php echo $i ?></td>
 									<td data-label="Nama Barang" align="left" style="font-size: 11px">

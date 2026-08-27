@@ -57,7 +57,7 @@
 			<br />
 			<p><input class="btn btn-info w-100"  type="button" value="TAMBAH" onclick="window.location='add.php'" /></p>
 			<br />
-			<?php if(mysql_num_rows($data) < 1) : ?>
+			<?php if(mysqli_num_rows($data) < 1) : ?>
 			    <div class="alert custom-alert-2 alert-warning alert-dismissible fade show" role="alert"><i class="bi bi-x-circle"></i>
 					<?php echo message::getMsg('emptySuccess') ?>
 			    </div>  		
@@ -78,7 +78,7 @@
 						<tbody>
 							<?php $i = isset($_REQUEST['SplitRecord']) ? $_REQUEST['SplitRecord'] + 1  : 1  ?>
 							<?php $i= ((1 * $record) + 1); ?>
-							<?php while($val = mysql_fetch_array($data)): ?>
+							<?php while($val = mysqli_fetch_array($data)): ?>
 								<tr>
 									<td data-label="NO" align="center"><?php echo $i ?></td>
 									<td data-label="TGL PEMESANAN" align="center"><?php echo $val['date_order_frm'] ?></td>

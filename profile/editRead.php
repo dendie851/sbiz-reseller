@@ -13,16 +13,16 @@
 			  from reseller as r
 		  	  where r.is_delete = '0' 	 
 		  	   and id = '$id'";
-	$tmp = mysql_query($query) or die (mysql_error());
-	$data = mysql_fetch_array($tmp);
+	$tmp = mysqli_query($con, $query) or die (mysqli_error($con));
+	$data = mysqli_fetch_array($tmp);
 
 	$query = "select id, bank_name, account_name, account_number, is_delete, reseller_id
 			  from reseller_bank
 		  	  where is_delete = '0' 	 
 		  	   and reseller_id = '$id'
 			 ";
-	$tmp = mysql_query($query) or die (mysql_error());
-	$dataBank = mysql_fetch_array($tmp);
+	$tmp = mysqli_query($con, $query) or die (mysqli_error($con));
+	$dataBank = mysqli_fetch_array($tmp);
 	
 	include '../lib/connection-close.php';
 ?>

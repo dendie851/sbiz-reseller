@@ -14,8 +14,8 @@
 		  and is_delete = '0'
 		  and is_active = '1'";
 
-	$tmp = mysql_query($query) or die (mysql_error());
-	$data = mysql_fetch_array($tmp);
+	$tmp = mysqli_query($con, $query) or die (mysqli_error($con));
+	$data = mysqli_fetch_array($tmp);
 
 
 	include '../lib/connection-close.php';
@@ -26,14 +26,14 @@
 		$query = "update reseller 
 		 	set last_login = now()
 			where username ='$username'";
-		mysql_query($query) or die (mysql_error());
+		mysqli_query($con, $query) or die (mysqli_error($con));
 
 		$query = "select id, name
 			from reseller as r
 			where username ='$username'";
 
-		$tmp = mysql_query($query) or die (mysql_error());
-		$dataReseller = mysql_fetch_array($tmp);
+		$tmp = mysqli_query($con, $query) or die (mysqli_error($con));
+		$dataReseller = mysqli_fetch_array($tmp);
 				
 		include '../lib/connection-close.php';
 

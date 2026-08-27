@@ -47,7 +47,7 @@
 		order by date_order asc, no_order asc, name
 		limit $record,50";
 
-	$data = mysql_query($query) or die(mysql_error());
+	$data = mysqli_query($con, $query) or die(mysqli_error($con));
 		
 	$query = "select count(id) as total
 		from sales_order		
@@ -58,8 +58,8 @@
 		  and is_reseller = '1'
 		  and (date_order >= '$dateFrom' and date_order <= '$dateTo')";
 
-	$dataTotal = mysql_query($query) or die(mysql_error());
-	$total = mysql_fetch_array($dataTotal);
+	$dataTotal = mysqli_query($con, $query) or die(mysqli_error($con));
+	$total = mysqli_fetch_array($dataTotal);
 
 	$split = new Split('index.php',$total['total'],50,25);
 

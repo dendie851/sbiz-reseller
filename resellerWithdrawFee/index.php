@@ -43,7 +43,7 @@
 			     	<?php echo message::getMsg('filterData') ?>
 			    </div>  		
 			<?php else: ?>	
-				<?php if(mysql_num_rows($data) < 1) : ?>
+				<?php if(mysqli_num_rows($data) < 1) : ?>
 				    <div class="alert custom-alert-2 alert-warning alert-dismissible fade show" role="alert"><i class="bi bi-x-circle"></i>
 						<?php echo message::getMsg('emptySuccess') ?>
 				    </div>  		
@@ -66,7 +66,7 @@
 									<?php $totalTransaksi = 0; ?>
 									<?php $totalNilaiJual = 0; ?>
 									<?php $totalKomisi = 0; ?>
-									<?php while($val = mysql_fetch_array($data)): ?>
+									<?php while($val = mysqli_fetch_array($data)): ?>
 										<tr>
 											<td align="center" data-label="TGL TRANSFER"><?php echo $val['date_transfer_frm'] ?></td>
 											<td align="center" data-label="NO PEMBAYARAN"><?php echo $val['no_payment'] ?></td>

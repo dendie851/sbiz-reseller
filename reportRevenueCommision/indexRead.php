@@ -13,8 +13,8 @@
 		where is_delete = '0'
 		  and reseller_id in ($resellerId)
 		  and is_reseller = '1'";
-		$tmp = mysql_query($query) or die(mysql_error());			
-		$dt = mysql_fetch_array($tmp);
+		$tmp = mysqli_query($con, $query) or die(mysqli_error($con));			
+		$dt = mysqli_fetch_array($tmp);
 
 		/*	
 		$_REQUEST['dateFrom'] = isset($dt['dt']) ? $dt['dt'] : date('d/m/Y');
@@ -67,10 +67,10 @@
 		  $where
 		group by date_order   
 		order by date_order asc";
-	$data = mysql_query($query) or die(mysql_error());			
+	$data = mysqli_query($con, $query) or die(mysqli_error($con));			
 	$query = "select id,name from reseller
 	 		  where is_delete = '0'";
-	$cmbReseller = mysql_query($query) or die(mysql_error());	
+	$cmbReseller = mysqli_query($con, $query) or die(mysqli_error($con));	
 
 	include '../lib/connection-close.php';
 ?>

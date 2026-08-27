@@ -13,7 +13,7 @@
 									<td>KATEGORI<br>
 										<select name="categoryId" class="form-select form-control-clicked">
 											<option value="x">-- Semua --</option>
-											<?php while($val = mysql_fetch_array($dataCategory)): ?>
+											<?php while($val = mysqli_fetch_array($dataCategory)): ?>
 												<option value="<?php echo $val['id'] ?>" <?php echo $val['id'] == (isset($_REQUEST['categoryId']) ? $_REQUEST['categoryId'] : '') ? 'selected' : '' ?>><?php echo $val['name'] ?></option>
 											<?php endwhile; ?>
 										</select>				
@@ -42,7 +42,7 @@
 				<?php endif ?>
 
 				<div class="boxtabel" style="margin-top:30px">
-				<?php if(mysql_num_rows($data) < 1) : ?>
+				<?php if(mysqli_num_rows($data) < 1) : ?>
 				    <div class="alert custom-alert-2 alert-warning alert-dismissible fade show" role="alert"><i class="bi bi-x-circle"></i>
 						<?php echo message::getMsg('emptySuccess') ?>
 				    </div>  		
@@ -58,7 +58,7 @@
 						</tr>	
 					</thead>
 					<?php $i = isset($_REQUEST['SplitRecord']) ? $_REQUEST['SplitRecord'] + 1  : 1  ?>
-					<?php while($val = mysql_fetch_array($data)): ?>
+					<?php while($val = mysqli_fetch_array($data)): ?>
 						<tr> 
 							<td align="center"  data-label="NO"><?php echo $i ?></td>
 							<td align="left"  data-label="NAMA BARANG">

@@ -30,7 +30,7 @@
 		order by s.name
 		limit $record,25";
 
-	$data = mysql_query($query) or die(mysql_error());
+	$data = mysqli_query($con, $query) or die(mysqli_error($con));
 		
 	$query = "select count(s.id) as total
 		from stuff as s		
@@ -42,8 +42,8 @@
 		  $where
 		and rs.reseller_id = '$resellerId'";
 
-	$dataTotal = mysql_query($query) or die(mysql_error());
-	$total = mysql_fetch_array($dataTotal);
+	$dataTotal = mysqli_query($con, $query) or die(mysqli_error($con));
+	$total = mysqli_fetch_array($dataTotal);
 
 	$split = new Split('index.php',$total['total'],25,25);
 
@@ -59,7 +59,7 @@
 			and rs.reseller_id = '$resellerId'
 			group by s.category_id)
 		order by name";
-	$dataCategory = mysql_query($query) or die (mysql_error());
+	$dataCategory = mysqli_query($con, $query) or die (mysqli_error($con));
 	
 	include '../lib/connection-close.php';
 ?>

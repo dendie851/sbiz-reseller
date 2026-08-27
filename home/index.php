@@ -53,7 +53,7 @@
 		 	<!-- tabel-->
 			 <div class="boxtabel">
 				 <h5>10 PEMBAYARAN TERAKHIR KOMISI</h5>
-				 <?php if(mysql_num_rows($dataPaymentCommision) < 1) : ?>
+				 <?php if(mysqli_num_rows($dataPaymentCommision) < 1) : ?>
 				     <div class="alert custom-alert-2 alert-warning alert-dismissible fade show" role="alert"><i class="bi bi-x-circle"></i>
 						Belum Ada Pembayaran Komisi				      	 
 				     </div>
@@ -73,7 +73,7 @@
 						<?php $totalTransaksi = 0; ?>
 						<?php $totalNilaiJual = 0; ?>
 						<?php $totalKomisi = 0; ?>
-						<?php while($val = mysql_fetch_array($dataPaymentCommision)): ?>
+						<?php while($val = mysqli_fetch_array($dataPaymentCommision)): ?>
 						<tr>
 						  <td data-label="Tgl Transfer"><?php echo $val['date_transfer_frm'] ?>&nbsp;</td>
 						  <td data-label="No Pembayaran"><?php echo $val['no_payment'] ?>&nbsp;</td>
@@ -94,7 +94,7 @@
           		 <?php endif; ?>
 
 				 <h5>10 PEMBAYARAN TERAKHIR COD</h5>
-				 <?php if(mysql_num_rows($dataPaymentCod) < 1) : ?>
+				 <?php if(mysqli_num_rows($dataPaymentCod) < 1) : ?>
 				     <div class="alert custom-alert-2 alert-warning alert-dismissible fade show" role="alert"><i class="bi bi-x-circle"></i>
 						Belum Ada Pembayaran COD			      	 
 				     </div>
@@ -114,7 +114,7 @@
 						<?php $totalTransaksi = 0; ?>
 						<?php $totalNilaiJual = 0; ?>
 						<?php $totalKomisi = 0; ?>
-						<?php while($val = mysql_fetch_array($dataPaymentCod)): ?>
+						<?php while($val = mysqli_fetch_array($dataPaymentCod)): ?>
 						<tr>
 						  <td data-label="Tgl Transfer"><?php echo $val['date_transfer_frm'] ?>&nbsp;</td>
 						  <td data-label="No Pembayaran"><?php echo $val['no_payment'] ?>&nbsp;</td>

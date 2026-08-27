@@ -56,7 +56,7 @@
 			and rs.reseller_id = '$resellerId'
 			group by s.category_id)
 		order by name";
-	$dataCategory = mysql_query($query) or die (mysql_error());
+	$dataCategory = mysqli_query($con, $query) or die (mysqli_error($con));
 	
 		
 	$query = "select s.id as stuff_id, s.name as stuff_name, s.nickname, sum(sod.amount) as amount_total, sod.stuff_id,
@@ -77,7 +77,7 @@
 		group by s.id
 		order by amount_total desc, s.category_id, s.name";
 
-	$data = mysql_query($query) or die(mysql_error());	
+	$data = mysqli_query($con, $query) or die(mysqli_error($con));	
 
 	$whereCategoryPrint .= strlen($categoryIdChoose) > 0 ? " and id in ($categoryIdChoose)" : " ";
 
@@ -86,7 +86,7 @@
 		where is_delete = '0'
 		  $whereCategoryPrint
 		order by name";
-	$dataCategoryPrint = mysql_query($query) or die (mysql_error());
+	$dataCategoryPrint = mysqli_query($con, $query) or die (mysqli_error($con));
 		
 	include '../lib/connection-close.php';
 ?>

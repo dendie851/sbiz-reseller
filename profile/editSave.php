@@ -24,7 +24,7 @@
 		  is_delete = '0'
 	    where id = '$id'";		
 
-	mysql_query($query) or die (mysql_error());
+	mysqli_query($con, $query) or die (mysqli_error($con));
 
 	$query = "insert reseller_bank
 		  set reseller_id = '$id',
@@ -37,7 +37,7 @@
 		    account_number = '$bankAccountNumber'
 	    ";		
 
-	mysql_query($query) or die (mysql_error());
+	mysqli_query($con, $query) or die (mysqli_error($con));
 
 
 	include '../lib/connection-close.php';

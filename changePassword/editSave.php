@@ -14,7 +14,7 @@
 		set password = '$passwordNew'
 		where id='$resellerId'";
 
-	mysql_query($query);
+	mysqli_query($con, $query);
 
 	include '../lib/connection-close.php';
 

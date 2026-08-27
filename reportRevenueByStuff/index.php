@@ -45,7 +45,7 @@
 								  <td colspan="2">
 								  	KATEGORI BARANG<br style="margin-bottom: 10px" />
 									<select class="form-select form-control-clicked" name="categoryId[]" style="width:100%; height:100px"  multiple>
-										<?php while($val = mysql_fetch_array($dataCategory)): ?>
+										<?php while($val = mysqli_fetch_array($dataCategory)): ?>
 											<option <?php echo in_array($val['id'],$categoryId) ? ' selected ' : '' ?> value="<?php echo $val['id'] ?>" <?php echo $val['id'] == (isset($_REQUEST['categoryId']) ? $_REQUEST['categoryId'] : '') ? 'selected' : '' ?>><?php echo $val['name'] ?></option>
 										<?php endwhile; ?>
 									</select>				
@@ -68,7 +68,7 @@
 			     	<?php echo message::getMsg('filterData') ?>
 			    </div>  		
 			<?php else: ?>	
-				<?php if(mysql_num_rows($data) < 1) : ?>
+				<?php if(mysqli_num_rows($data) < 1) : ?>
 				    <div class="alert custom-alert-2 alert-warning alert-dismissible fade show" role="alert"><i class="bi bi-x-circle"></i>
 						<?php echo message::getMsg('emptySuccess') ?>
 				    </div>  		
@@ -90,7 +90,7 @@
 								<tbody>
 									<?php $i=1; ?>
 									<?php $totalNilaiJual = 0; ?>
-									<?php while($val = mysql_fetch_array($data)): ?>							
+									<?php while($val = mysqli_fetch_array($data)): ?>							
 										<tr>
 											<td align="center" data-label="NO"><?php echo $i ?></td>
 											<td align="center" data-label="NAMA BARANG">

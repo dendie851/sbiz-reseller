@@ -1,6 +1,6 @@
 <?php ob_start(); ?>
 	<?php include 'detailRead.php' ?>
-	<?php if(mysql_num_rows($data) < 1) : ?>
+	<?php if(mysqli_num_rows($data) < 1) : ?>
 		<div class="alert custom-alert-2 alert-warning alert-dismissible fade show" role="alert"><i class="bi bi-x-circle"></i>
 			<?php echo message::getMsg('emptySuccess') ?>
 		</div>  		
@@ -20,7 +20,7 @@
 						<?php $j=1 ?>
 						<?php $jumlah = 0 ?>
 						<?php $totalKomisi = 0 ?>
-						<?php while($rowdataSub = mysql_fetch_array($data)): ?>
+						<?php while($rowdataSub = mysqli_fetch_array($data)): ?>
 							<tr>
 								<td data-label="NO" align="center"><?php echo $j ?></td>
 								<td data-label="NO SALES ORDER" align="center"><a target="_blank" href="../salesOrder/print.php?id=<?php echo $rowdataSub['sales_order_id'] ?>"><?php echo $rowdataSub['no_order'] ?></a></td>

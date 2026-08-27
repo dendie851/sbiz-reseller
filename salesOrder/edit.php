@@ -131,7 +131,7 @@
 							<td valign="top">KET PEMBAYARAN<br>
 								<select name="finSourceFundId" class="form-control form-control-clicked">
 									<option value="0">&nbsp;</option>
-									<?php while($valFoundSource = mysql_fetch_array($dataFoundSource)): ?> 
+									<?php while($valFoundSource = mysqli_fetch_array($dataFoundSource)): ?> 
 										<?php $finSourceFundCompare = isset($_REQUEST['finSourceFundId']) ? ($valFoundSource[0].'~'.$valFoundSource[1]) : $valFoundSource[0] ?>
 										<option value="<?php echo $valFoundSource[0] ?>~<?php echo $valFoundSource[1] ?>" <?php echo  $finSourceFundCompare == (isset($_REQUEST['finSourceFundId']) ? $_REQUEST['finSourceFundId'] : $dataHeader['fin_source_fund_id']) ? 'selected' : '' ?>><?php echo $valFoundSource[1] ?></option>								
 									<?php endwhile; ?>
@@ -192,7 +192,7 @@
 							<tbody>
 								<?php $i=1; ?> 
 								<?php $total = 0 ?>
-								<?php while($val = mysql_fetch_array($dataDetail)): ?>
+								<?php while($val = mysqli_fetch_array($dataDetail)): ?>
 									<tr>
 										<td align="center" data-label="NO"><?php echo $i ?></td>
 										<td data-label="NAMA BARANG">
@@ -273,7 +273,7 @@
 									<td align="center"><input onkeyup="updateTotal(<?php echo $total ?>,<?php echo $totalResellerToCustomer ?>)" class="form-control" name="costShipping" id="costShipping" style="text-align:center; font-size:15px;  fontheight:30px; width:100px" type="text" value="<?php echo isset($_POST['costShipping']) ? $_POST['costShipping'] : $dataHeader['shipping_cost'] ?>" size="5" /></td>
 									<td align="center">
 										<select id="expeditionId" name="expeditionId" class="form-control">
-											<?php while($valExpedition = mysql_fetch_array($cmbExpedition)): ?>
+											<?php while($valExpedition = mysqli_fetch_array($cmbExpedition)): ?>
 												<?php // if(in_array($valExpedition[0], array(3,23))): ?> 
 													<option value="<?php echo $valExpedition[0] ?>" <?php echo $valExpedition[0] == (isset($_REQUEST['expeditionId']) ? $_REQUEST['expeditionId'] : $dataHeader['expedition_id']) ? 'selected' : '' ?>><?php echo $valExpedition[1] ?></option>								
 												<?php // endif; ?>											

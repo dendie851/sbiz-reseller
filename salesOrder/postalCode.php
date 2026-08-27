@@ -34,7 +34,7 @@
 				<?php endif ?>
 
 				<div class="boxtabel" style="margin-top:30px">
-				<?php if(mysql_num_rows($data) < 1) : ?>
+				<?php if(mysqli_num_rows($data) < 1) : ?>
 				    <div class="alert custom-alert-2 alert-warning alert-dismissible fade show" role="alert"><i class="bi bi-x-circle"></i>
 						<?php echo message::getMsg('emptySuccess') ?>
 				    </div>  		
@@ -52,7 +52,7 @@
 						</tr>	
 					</thead>
 					<?php $i = isset($_REQUEST['SplitRecord']) ? $_REQUEST['SplitRecord'] + 1  : 1  ?>
-					<?php while($val = mysql_fetch_array($data)): ?>
+					<?php while($val = mysqli_fetch_array($data)): ?>
 						<tr>
 							<td data-label="NO" align="center"><?php echo $i ?></td>
 							<td data-label="KODE POS" style="font-size: 12px" align="center">
